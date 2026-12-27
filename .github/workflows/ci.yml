@@ -8,11 +8,27 @@ on:
   # `push` on main only: a branch with an open pull request would otherwise run twice.
   push:
     branches: [main]
+    paths:
+      - "**"
+      - "!*.md"
+      - "!LICENSE"
+      - "!docs/**"
+      - "docs/adr/**"
   pull_request:
+    types: [opened, synchronize, reopened, closed]
+    # A change to the pages alone starts nothing. The tests read the files named after `!docs/**`; the last pattern that matches decides.
+    paths:
+      - "**"
+      - "!*.md"
+      - "!LICENSE"
+      - "!docs/**"
+      - "docs/adr/**"
 
 # A pull request's newer push cancels its older run. Main's runs never cancel each other: each builds the image of its own commit.
+# A pull request's group is its number, not its ref: once merged, `github.ref` is main. The run its closing starts skips every job
+# and takes the group, so GitHub cancels what is still queued or running at once, with no runner.
 concurrency:
-  group: ci-${{ github.event.pull_request.head.ref || github.sha }}
+  group: ci-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
@@ -30,6 +46,7 @@ jobs:
   # fmt, clippy and tests: tools/ci/rust.sh.
   rust:
     name: fmt, clippy and tests
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # One Redis node is a service container, at the URL the store's tests read. ANOTHER_TEST_REQUIRE_REDIS makes a test that
@@ -68,6 +85,7 @@ jobs:
   # cargo-deny: advisories, bans, licenses, sources: tools/ci/sast.sh.
   sast:
     name: cargo-deny
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -82,6 +100,7 @@ jobs:
   # helm lint and template: tools/ci/chart.sh.
   chart:
     name: chart
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
