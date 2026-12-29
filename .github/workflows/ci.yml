@@ -183,6 +183,8 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
+          # The list of components (SBOM), stored in the image's index, so the signature below covers it.
+          sbom: true
           tags: ${{ steps.tags.outputs.list }}
           build-args: |
             GIT_SHA=${{ github.sha }}
