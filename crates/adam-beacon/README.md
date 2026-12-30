@@ -18,7 +18,7 @@ reads its inbox when it reconnects (`src/ports.rs:239`).
 
 ## Image
 
-Each release `adam-beacon-vX.Y.Z` publishes `ghcr.io/vaam-apps/adam-beacon:X.Y.Z` (and `:X.Y`), signed by digest with keyless
+Each release `adam-beacon-vX.Y.Z` publishes `ghcr.io/adam-gateway/adam-beacon:X.Y.Z` (and `:X.Y`), signed by digest with keyless
 cosign. Deploy a release, pinned by digest, and verify that digest first ([the repository's README](../../README.md#run-it)).
 The entrypoint is `adam-beacon`; it runs as user 65532.
 

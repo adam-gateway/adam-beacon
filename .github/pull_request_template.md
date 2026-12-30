@@ -36,7 +36,7 @@ The intent of this PR is:
 
 ## 3a. Decisions and documentation
 
-See [how we work](https://github.com/vaam-apps/adam-beacon/blob/main/docs/how-we-work.md).
+See [how we work](https://github.com/adam-gateway/adam-beacon/blob/main/docs/how-we-work.md).
 
 - [ ] This PR follows the accepted ADRs it touches (the maintainers keep them privately): [ADR-NNNN or ADR-AB-NNNN, ...]
 - [ ] It changes a decision, so it adds an ADR that supersedes the old one: [ADR-NNNN]

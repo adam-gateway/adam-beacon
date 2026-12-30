@@ -1,6 +1,6 @@
 # The image of adam-beacon, the relay:
 #
-#   docker build -t ghcr.io/vaam-apps/adam-beacon .
+#   docker build -t ghcr.io/adam-gateway/adam-beacon .
 #
 # The shape is ADORSYS-GIS/lightbridge-authz's: a static musl binary compiled on alpine, shipped on
 # distroless `nonroot`. The `builder` stage compiles the workspace's dependencies once (cargo-chef), then the

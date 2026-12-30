@@ -6,4 +6,4 @@ source "$(dirname "$0")/lib.sh"
 
 need docker "Install Docker"
 step "docker build"
-docker build --build-arg "GIT_SHA=$(git rev-parse HEAD)" -t ghcr.io/vaam-apps/adam-beacon:local .
+docker build --build-arg "GIT_SHA=$(git rev-parse HEAD)" -t ghcr.io/adam-gateway/adam-beacon:local .
