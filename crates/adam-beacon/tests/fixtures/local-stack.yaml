@@ -21,12 +21,12 @@ catalog:
     - anchor: /relay/v1/messages
       title: Relay, send a message
       serviceDoc:
-        - { href: "https://github.com/vaam-apps/adam-beacon/blob/main/crates/adam-beacon/README.md", type: text/html }
+        - { href: "https://github.com/adam-gateway/adam-beacon/blob/main/crates/adam-beacon/README.md", type: text/html }
       status:
         - { href: "http://localhost:8502/healthz" }
     - anchor: /relay/v1/connect
       title: Relay, a device's WebSocket
       serviceDoc:
-        - { href: "https://github.com/vaam-apps/adam-beacon/blob/main/crates/adam-beacon/README.md", type: text/html }
+        - { href: "https://github.com/adam-gateway/adam-beacon/blob/main/crates/adam-beacon/README.md", type: text/html }
       status:
         - { href: "http://localhost:8502/healthz" }

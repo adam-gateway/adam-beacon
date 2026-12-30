@@ -17,7 +17,7 @@
       "anchor": "http://localhost:8180/relay/v1/messages",
       "service-doc": [
         {
-          "href": "https://github.com/vaam-apps/adam-beacon/blob/main/crates/adam-beacon/README.md",
+          "href": "https://github.com/adam-gateway/adam-beacon/blob/main/crates/adam-beacon/README.md",
           "type": "text/html"
         }
       ],
@@ -31,7 +31,7 @@
       "anchor": "http://localhost:8180/relay/v1/connect",
       "service-doc": [
         {
-          "href": "https://github.com/vaam-apps/adam-beacon/blob/main/crates/adam-beacon/README.md",
+          "href": "https://github.com/adam-gateway/adam-beacon/blob/main/crates/adam-beacon/README.md",
           "type": "text/html"
         }
       ],

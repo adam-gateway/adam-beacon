@@ -30,7 +30,7 @@ Which algorithms and providers the code uses: [post-quantum inventory](docs/post
 Pin a full revision of this repository:
 
 ```toml
-adam-beacon-wire = { git = "https://github.com/vaam-apps/adam-beacon", rev = "<sha>" }
+adam-beacon-wire = { git = "https://github.com/adam-gateway/adam-beacon", rev = "<sha>" }
 ```
 
 Nothing is published to crates.io. If you run `cargo deny`, allow this repository in `[sources] allow-git`. A wire change lands
@@ -40,15 +40,15 @@ here first, with its ADR; then each consumer bumps its pin in its own pull reque
 
 ```sh
 cargo run -p adam-beacon -- --config crates/adam-beacon/tests/fixtures/local-stack.yaml --check   # load and validate a file
-docker pull ghcr.io/vaam-apps/adam-beacon:main
+docker pull ghcr.io/adam-gateway/adam-beacon:main
 ```
 
-Each release publishes `ghcr.io/vaam-apps/adam-beacon:X.Y.Z` (and `:X.Y`); pin a release. Main's own builds are `:main` and
+Each release publishes `ghcr.io/adam-gateway/adam-beacon:X.Y.Z` (and `:X.Y`); pin a release. Main's own builds are `:main` and
 `:sha-<short>`. Every image is signed with keyless cosign. Before you pin a digest, verify it:
 
 ```sh
-cosign verify ghcr.io/vaam-apps/adam-beacon@sha256:<digest> \
-  --certificate-identity-regexp '^https://github.com/vaam-apps/adam-beacon/' \
+cosign verify ghcr.io/adam-gateway/adam-beacon@sha256:<digest> \
+  --certificate-identity-regexp '^https://github.com/adam-gateway/adam-beacon/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 

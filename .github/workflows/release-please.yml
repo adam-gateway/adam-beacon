@@ -3,11 +3,11 @@ name: release-please
 # the release when it merges: `adam-beacon-vX.Y.Z`, `adam-beacon-wire-vX.Y.Z`. Nothing is published to crates.io
 # (`publish = false`). When it tags `adam-beacon-vX.Y.Z`, the `image` job below publishes, from the tagged commit:
 #
-#   ghcr.io/vaam-apps/adam-beacon:X.Y.Z and :X.Y    the release's image
+#   ghcr.io/adam-gateway/adam-beacon:X.Y.Z and :X.Y    the release's image
 #
 # The image index is signed by digest with keyless cosign (this workflow's OIDC identity, recorded in the public Rekor log) and
 # has a build provenance attestation. A consumer verifies the digest it pins with
-#   cosign verify ghcr.io/vaam-apps/adam-beacon@DIGEST --certificate-identity-regexp '^https://github.com/vaam-apps/adam-beacon/' \
+#   cosign verify ghcr.io/adam-gateway/adam-beacon@DIGEST --certificate-identity-regexp '^https://github.com/adam-gateway/adam-beacon/' \
 #     --certificate-oidc-issuer https://token.actions.githubusercontent.com
 #
 # Never `latest`, and a published version is never overwritten: an existing X.Y.Z is signed again as it is, not rebuilt.
@@ -66,7 +66,7 @@ jobs:
       attestations: write
     env:
       VERSION: ${{ needs.release-please.outputs.version }}
-      IMAGE: ghcr.io/vaam-apps/adam-beacon
+      IMAGE: ghcr.io/adam-gateway/adam-beacon
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
